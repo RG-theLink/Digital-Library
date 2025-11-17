@@ -1,0 +1,30 @@
+.card {
+  background-color: var(--color-background);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all var(--transition-base);
+}
+
+.elevation-low {
+  box-shadow: var(--shadow-sm);
+}
+
+.elevation-medium {
+  box-shadow: var(--shadow-md);
+}
+
+.elevation-high {
+  box-shadow: var(--shadow-lg);
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.hoverable:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.clickable:active {
+  transform: translateY(1px);
+}

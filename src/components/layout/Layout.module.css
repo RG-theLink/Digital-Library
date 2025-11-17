@@ -1,0 +1,29 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+}
+
+/* Skip to content link for accessibility */
+.skipLink {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  background-color: var(--color-accent-primary);
+  color: var(--color-text-inverse);
+  padding: var(--spacing-sm) var(--spacing-md);
+  text-decoration: none;
+  font-weight: var(--font-weight-semibold);
+  z-index: calc(var(--z-index-modal) + 1);
+  border-radius: 0 0 var(--radius-md) 0;
+  transition: top var(--transition-fast);
+}
+
+.skipLink:focus {
+  top: 0;
+}
