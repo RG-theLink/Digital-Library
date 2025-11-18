@@ -41,6 +41,7 @@
   /* Colors - Accent */
   --color-accent-primary: #3B82F6;
   --color-accent-primary-hover: #2563EB;
+  --color-accent-primary-dark: #1D4ED8;
   --color-accent-secondary: #8B5CF6;
   --color-accent-secondary-hover: #7C3AED;
   --color-accent-tertiary: #10B981;
@@ -61,6 +62,8 @@
   /* Colors - Status */
   --color-success: #10B981;
   --color-warning: #F59E0B;
+  --color-warning-light: #FEF3C7;
+  --color-warning-dark: #92400E;
   --color-error: #EF4444;
   --color-info: #3B82F6;
   

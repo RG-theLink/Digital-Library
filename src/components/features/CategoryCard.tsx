@@ -1,5 +1,6 @@
 import React from 'react';
 import { CategoryCardProps } from '../../types/common';
+import { LazyImage } from '../common/LazyImage';
 import styles from './CategoryCard.module.css';
 
 export const CategoryCard: React.FC<CategoryCardProps> = ({
@@ -10,17 +11,35 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({
   onClick,
   variant,
 }) => {
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onClick();
+    }
+  };
+
   return (
-    <div className={styles.categoryCard} onClick={onClick}>
+    <div 
+      className={styles.categoryCard} 
+      onClick={onClick}
+      onKeyDown={handleKeyDown}
+      role="button"
+      tabIndex={0}
+      aria-label={`View ${title} category`}
+    >
       {variant === 'main' && imageUrl && (
         <div className={styles.imageContainer}>
-          <img src={imageUrl} alt={title} className={styles.image} />
-          <div className={styles.overlay} />
+          <LazyImage 
+            src={imageUrl} 
+            alt={`${title} category`} 
+            className={styles.image}
+          />
+          <div className={styles.overlay} aria-hidden="true" />
         </div>
       )}
       {variant === 'sub' && icon && (
         <div className={styles.iconContainer}>
-          <span className={styles.icon}>{icon}</span>
+          <span className={styles.icon} aria-hidden="true">{icon}</span>
         </div>
       )}
       <div className={styles.content}>

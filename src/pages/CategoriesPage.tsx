@@ -24,23 +24,25 @@ export const CategoriesPage: React.FC = () => {
           Explore our curated collection of educational resources across diverse disciplines
         </p>
         
-        <div className={styles.grid}>
-          {categories.map((category, index) => (
-            <div
-              key={category.id}
-              className={styles.gridItem}
-              style={{ animationDelay: `${index * 50}ms` }}
-            >
-              <CategoryCard
-                title={category.name}
-                description={category.description}
-                imageUrl={category.imageUrl}
-                onClick={() => handleCategoryClick(category.slug)}
-                variant="main"
-              />
-            </div>
-          ))}
-        </div>
+        <section aria-label="Category directory">
+          <div className={styles.grid}>
+            {categories.map((category, index) => (
+              <div
+                key={category.id}
+                className={styles.gridItem}
+                style={{ animationDelay: `${index * 50}ms` }}
+              >
+                <CategoryCard
+                  title={category.name}
+                  description={category.description}
+                  imageUrl={category.imageUrl}
+                  onClick={() => handleCategoryClick(category.slug)}
+                  variant="main"
+                />
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );

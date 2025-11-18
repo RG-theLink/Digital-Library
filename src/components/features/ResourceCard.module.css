@@ -3,7 +3,7 @@
   border-radius: var(--radius-lg);
   padding: var(--spacing-lg);
   box-shadow: var(--shadow-md);
-  transition: var(--transition-base);
+  transition: all var(--transition-fast);
 }
 
 .resourceCard.full {
@@ -17,6 +17,23 @@
 .resourceCard.featured:hover {
   box-shadow: var(--shadow-lg);
   transform: translateY(-2px);
+}
+
+.resourceCard.featured:active {
+  transform: translateY(0);
+  transition-duration: 50ms;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .resourceCard {
+    transition: box-shadow var(--transition-fast);
+  }
+  
+  .resourceCard.featured:hover,
+  .resourceCard.featured:active {
+    transform: none;
+  }
 }
 
 .header {
@@ -53,6 +70,13 @@
   letter-spacing: 0.5px;
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+/* Ensure readable font size on mobile */
+@media (max-width: 767px) {
+  .typeTag {
+    font-size: 0.8125rem; /* 13px - closer to minimum readable size */
+  }
 }
 
 .typeIcon {
@@ -126,13 +150,35 @@
   border-radius: var(--radius-md);
   font-weight: 600;
   font-size: 1rem;
-  transition: var(--transition-fast);
+  transition: all var(--transition-fast);
 }
 
 .articleLink:hover {
   background-color: #2563eb;
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
+}
+
+.articleLink:active {
+  transform: scale(0.98);
+  transition-duration: 50ms;
+}
+
+.articleLink:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .articleLink {
+    transition: background-color var(--transition-fast);
+  }
+  
+  .articleLink:hover,
+  .articleLink:active {
+    transform: none;
+  }
 }
 
 /* Responsive adjustments */

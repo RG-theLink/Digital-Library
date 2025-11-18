@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { ResourceError } from '../common/ResourceError';
 import styles from './AudioEmbed.module.css';
 
 interface AudioEmbedProps {
@@ -12,6 +13,7 @@ export const AudioEmbed = ({ url, title, type }: AudioEmbedProps) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [hasError, setHasError] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -73,6 +75,32 @@ export const AudioEmbed = ({ url, title, type }: AudioEmbedProps) => {
     return `${minutes}:${seconds.toString().padStart(2, '0')}`;
   };
 
+  const handleError = () => {
+    console.error(`Failed to load ${type}: ${title}`);
+    setHasError(true);
+  };
+
+  const handleRetry = () => {
+    setHasError(false);
+    setIsVisible(false);
+    setIsPlaying(false);
+    setCurrentTime(0);
+    setDuration(0);
+    // Trigger re-render to retry loading
+    setTimeout(() => setIsVisible(true), 100);
+  };
+
+  if (hasError) {
+    return (
+      <div ref={containerRef} className={styles.audioContainer}>
+        <ResourceError 
+          message={`Failed to load ${type}. Please check your connection and try again.`}
+          onRetry={handleRetry}
+        />
+      </div>
+    );
+  }
+
   return (
     <div ref={containerRef} className={styles.audioContainer}>
       {isVisible ? (
@@ -83,6 +111,7 @@ export const AudioEmbed = ({ url, title, type }: AudioEmbedProps) => {
             onTimeUpdate={handleTimeUpdate}
             onLoadedMetadata={handleLoadedMetadata}
             onEnded={() => setIsPlaying(false)}
+            onError={handleError}
             preload="metadata"
           />
           <div className={styles.player}>

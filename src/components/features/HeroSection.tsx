@@ -1,4 +1,5 @@
 import React, { useState, useCallback, useEffect } from 'react';
+import { LazyImage } from '../common/LazyImage';
 import styles from './HeroSection.module.css';
 
 interface HeroSectionProps {
@@ -29,6 +30,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ headline, onSearch }) 
 
   return (
     <section className={styles.heroSection}>
+      <div className={styles.backgroundImage}>
+        <LazyImage 
+          src="/images/hero-background.jpg"
+          alt=""
+          priority={true}
+          className={styles.heroImage}
+        />
+      </div>
       <div className={styles.overlay} />
       <div className={styles.content}>
         <h1 className={styles.headline}>{headline}</h1>

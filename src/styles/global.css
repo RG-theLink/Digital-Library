@@ -20,6 +20,7 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -30,6 +31,8 @@ body {
   color: var(--color-text-primary);
   background-color: var(--color-background);
   min-height: 100vh;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 /* Typography */
@@ -73,6 +76,8 @@ h6 {
 p {
   margin-bottom: var(--spacing-sm);
   line-height: var(--line-height-relaxed);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 /* Links */
@@ -129,9 +134,16 @@ button:disabled {
   opacity: 0.6;
 }
 
-/* Focus Styles */
+/* Focus Styles - WCAG 2.1 AA compliant (3:1 contrast ratio) */
 :focus-visible {
-  outline: 2px solid var(--color-accent-primary);
+  outline: 3px solid var(--color-accent-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 3px solid var(--color-accent-primary);
   outline-offset: 2px;
 }
 

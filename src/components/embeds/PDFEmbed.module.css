@@ -33,16 +33,34 @@
   cursor: pointer;
   font-size: 0.875rem;
   font-weight: 500;
-  transition: var(--transition-fast);
+  transition: all var(--transition-fast);
 }
 
 .controlButton:hover:not(:disabled) {
   background-color: #2563eb;
+  transform: scale(1.05);
+}
+
+.controlButton:active:not(:disabled) {
+  transform: scale(0.98);
+  transition-duration: 50ms;
 }
 
 .controlButton:disabled {
   background-color: #d1d5db;
   cursor: not-allowed;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .controlButton {
+    transition: background-color var(--transition-fast);
+  }
+  
+  .controlButton:hover:not(:disabled),
+  .controlButton:active:not(:disabled) {
+    transform: none;
+  }
 }
 
 .pageInfo {
@@ -61,11 +79,29 @@
   font-size: 0.875rem;
   font-weight: 500;
   text-decoration: none;
-  transition: var(--transition-fast);
+  transition: all var(--transition-fast);
 }
 
 .downloadButton:hover {
   background-color: #059669;
+  transform: scale(1.05);
+}
+
+.downloadButton:active {
+  transform: scale(0.98);
+  transition-duration: 50ms;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .downloadButton {
+    transition: background-color var(--transition-fast);
+  }
+  
+  .downloadButton:hover,
+  .downloadButton:active {
+    transform: none;
+  }
 }
 
 .loading,

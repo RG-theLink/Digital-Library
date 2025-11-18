@@ -2,7 +2,7 @@
   background-color: var(--color-background);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  transition: all var(--transition-base);
+  transition: all var(--transition-fast);
 }
 
 .elevation-low {
@@ -27,4 +27,16 @@
 
 .clickable:active {
   transform: translateY(1px);
+  transition-duration: 50ms;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: box-shadow var(--transition-fast);
+  }
+  
+  .clickable:active {
+    transform: none;
+  }
 }

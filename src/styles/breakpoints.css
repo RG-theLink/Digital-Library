@@ -56,7 +56,14 @@ Range Queries:
 }
 
 /* Container Responsive Padding */
-@media (max-width: 767px) {
+@media (max-width: 320px) {
+  .container {
+    padding-left: var(--spacing-xs);
+    padding-right: var(--spacing-xs);
+  }
+}
+
+@media (min-width: 321px) and (max-width: 767px) {
   .container {
     padding-left: var(--spacing-sm);
     padding-right: var(--spacing-sm);
@@ -151,13 +158,22 @@ Range Queries:
   }
 }
 
-/* Touch Target Sizes for Mobile */
+/* Touch Target Sizes for Mobile - WCAG 2.1 AA Compliance */
 @media (max-width: 767px) {
   button,
-  a,
+  a[role="button"],
   input[type="button"],
-  input[type="submit"] {
+  input[type="submit"],
+  [role="button"],
+  .touch-target {
     min-height: 44px;
     min-width: 44px;
+    padding: var(--spacing-sm);
+  }
+  
+  /* Ensure clickable cards have adequate touch targets */
+  [role="button"],
+  button {
+    min-height: 44px;
   }
 }

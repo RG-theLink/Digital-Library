@@ -14,10 +14,24 @@ export const SubCategoryCard: React.FC<SubCategoryCardProps> = ({
   icon,
   onClick,
 }) => {
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onClick();
+    }
+  };
+
   return (
-    <div className={styles.subCategoryCard} onClick={onClick}>
+    <div 
+      className={styles.subCategoryCard} 
+      onClick={onClick}
+      onKeyDown={handleKeyDown}
+      role="button"
+      tabIndex={0}
+      aria-label={`View ${title} resources`}
+    >
       <div className={styles.iconContainer}>
-        <span className={styles.icon}>{icon}</span>
+        <span className={styles.icon} aria-hidden="true">{icon}</span>
       </div>
       <div className={styles.content}>
         <h3 className={styles.title}>{title}</h3>

@@ -15,6 +15,30 @@
   box-shadow: var(--shadow-lg);
 }
 
+.subCategoryCard:active {
+  transform: translateY(-2px);
+  transition-duration: 50ms;
+}
+
+.subCategoryCard:focus-visible {
+  outline: 3px solid var(--color-accent-primary);
+  outline-offset: 3px;
+  transform: translateY(-2px);
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .subCategoryCard {
+    transition: box-shadow var(--transition-fast);
+  }
+  
+  .subCategoryCard:hover,
+  .subCategoryCard:active,
+  .subCategoryCard:focus-visible {
+    transform: none;
+  }
+}
+
 .iconContainer {
   display: flex;
   align-items: center;

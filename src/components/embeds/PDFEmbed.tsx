@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Document, Page, pdfjs } from 'react-pdf';
+import { ResourceError } from '../common/ResourceError';
 import 'react-pdf/dist/esm/Page/AnnotationLayer.css';
 import 'react-pdf/dist/esm/Page/TextLayer.css';
 import styles from './PDFEmbed.module.css';
@@ -16,6 +17,7 @@ export const PDFEmbed = ({ url, title }: PDFEmbedProps) => {
   const [isVisible, setIsVisible] = useState(false);
   const [numPages, setNumPages] = useState<number>(0);
   const [pageNumber, setPageNumber] = useState<number>(1);
+  const [hasError, setHasError] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -40,6 +42,21 @@ export const PDFEmbed = ({ url, title }: PDFEmbedProps) => {
 
   const onDocumentLoadSuccess = ({ numPages }: { numPages: number }) => {
     setNumPages(numPages);
+    setHasError(false);
+  };
+
+  const onDocumentLoadError = () => {
+    console.error(`Failed to load PDF: ${title}`);
+    setHasError(true);
+  };
+
+  const handleRetry = () => {
+    setHasError(false);
+    setIsVisible(false);
+    setPageNumber(1);
+    setNumPages(0);
+    // Trigger re-render to retry loading
+    setTimeout(() => setIsVisible(true), 100);
   };
 
   const goToPrevPage = () => {
@@ -50,6 +67,26 @@ export const PDFEmbed = ({ url, title }: PDFEmbedProps) => {
     setPageNumber((prev) => Math.min(prev + 1, numPages));
   };
 
+  if (hasError) {
+    const errorMessage = (
+      <>
+        Failed to load PDF.{' '}
+        <a href={url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-accent-primary)', textDecoration: 'underline' }}>
+          Download instead
+        </a>
+      </>
+    );
+
+    return (
+      <div ref={containerRef} className={styles.pdfContainer}>
+        <ResourceError 
+          message={errorMessage}
+          onRetry={handleRetry}
+        />
+      </div>
+    );
+  }
+
   return (
     <div ref={containerRef} className={styles.pdfContainer}>
       {isVisible ? (
@@ -58,16 +95,9 @@ export const PDFEmbed = ({ url, title }: PDFEmbedProps) => {
             <Document
               file={url}
               onLoadSuccess={onDocumentLoadSuccess}
+              onLoadError={onDocumentLoadError}
               loading={
                 <div className={styles.loading}>Loading PDF...</div>
-              }
-              error={
-                <div className={styles.error}>
-                  Failed to load PDF.{' '}
-                  <a href={url} target="_blank" rel="noopener noreferrer" className={styles.downloadLink}>
-                    Download instead
-                  </a>
-                </div>
               }
             >
               <Page

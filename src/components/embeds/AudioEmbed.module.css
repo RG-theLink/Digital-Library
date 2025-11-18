@@ -48,13 +48,30 @@
   align-items: center;
   justify-content: center;
   font-size: 1rem;
-  transition: var(--transition-fast);
+  transition: all var(--transition-fast);
   flex-shrink: 0;
 }
 
 .playButton:hover {
   background-color: #2563eb;
   transform: scale(1.05);
+}
+
+.playButton:active {
+  transform: scale(0.95);
+  transition-duration: 50ms;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .playButton {
+    transition: background-color var(--transition-fast);
+  }
+  
+  .playButton:hover,
+  .playButton:active {
+    transform: none;
+  }
 }
 
 .time {
@@ -82,7 +99,7 @@
   border-radius: 50%;
   background: var(--color-accent-primary);
   cursor: pointer;
-  transition: var(--transition-fast);
+  transition: all var(--transition-fast);
 }
 
 .seekBar::-webkit-slider-thumb:hover {
@@ -97,12 +114,31 @@
   background: var(--color-accent-primary);
   cursor: pointer;
   border: none;
-  transition: var(--transition-fast);
+  transition: all var(--transition-fast);
 }
 
 .seekBar::-moz-range-thumb:hover {
   background: #2563eb;
   transform: scale(1.1);
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .seekBar::-webkit-slider-thumb {
+    transition: background var(--transition-fast);
+  }
+  
+  .seekBar::-webkit-slider-thumb:hover {
+    transform: none;
+  }
+  
+  .seekBar::-moz-range-thumb {
+    transition: background var(--transition-fast);
+  }
+  
+  .seekBar::-moz-range-thumb:hover {
+    transform: none;
+  }
 }
 
 .placeholder {

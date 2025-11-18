@@ -1,10 +1,10 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { HeroSection } from '../components/features/HeroSection';
 import { CategoryGrid } from '../components/features/CategoryGrid';
 import { FeaturedSection } from '../components/features/FeaturedSection';
 import { DataService } from '../utils/dataService';
-import styles from './HomePage.module.css';
+import { prefetchRoute, preconnectDomains } from '../utils/prefetch';
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
@@ -12,6 +12,24 @@ export const HomePage: React.FC = () => {
   // Fetch categories and featured resources
   const categories = DataService.getAllCategories();
   const featuredResources = DataService.getFeaturedResources(6);
+
+  // Prefetch likely next routes and preconnect to external domains
+  useEffect(() => {
+    // Prefetch categories page on idle
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(() => {
+        prefetchRoute('/categories');
+      });
+    } else {
+      setTimeout(() => prefetchRoute('/categories'), 1000);
+    }
+
+    // Preconnect to external media domains
+    preconnectDomains([
+      'https://www.youtube.com',
+      'https://cdnjs.cloudflare.com',
+    ]);
+  }, []);
 
   // Handle search - navigate to search results page
   const handleSearch = useCallback((query: string) => {
@@ -26,18 +44,22 @@ export const HomePage: React.FC = () => {
   }, [navigate]);
 
   return (
-    <div className={styles.homePage}>
+    <>
       <HeroSection 
         headline="Discover Your Next Learning Adventure"
         onSearch={handleSearch}
       />
-      <CategoryGrid 
-        categories={categories}
-        onCategoryClick={handleCategoryClick}
-      />
-      <FeaturedSection 
-        resources={featuredResources}
-      />
-    </div>
+      <section aria-label="Browse categories">
+        <CategoryGrid 
+          categories={categories}
+          onCategoryClick={handleCategoryClick}
+        />
+      </section>
+      <section aria-label="Featured resources">
+        <FeaturedSection 
+          resources={featuredResources}
+        />
+      </section>
+    </>
   );
 };
